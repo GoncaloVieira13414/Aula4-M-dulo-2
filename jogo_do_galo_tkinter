@@ -1,0 +1,74 @@
+import tkinter as tk
+
+def verifica_vencedor():
+    global jogada
+    vitorias=[
+              [0,1,2],[3,4,5],[6,7,8], #linhas
+              [0,3,6],[1,4,7],[2,5,8], #colunas
+              [0,4,8],[2,4,6] #diagonais
+              ] 
+    for v in vitorias:
+        if tabuleiro [v[0]] == tabuleiro[v[1]] == tabuleiro[v[2]] != " ":
+            return True
+        
+    return False
+
+while True:
+    numero = int(input(f"\nÉ a vez do Jogador{jogada}, escolhe uma posição para jogar (0-8): "))
+
+
+    if tabuleiro[numero] == " ":
+        tabuleiro[numero] = jogada
+        if verificar_vitorias() == True:
+            imprimir_tabuleiro()
+            print(f"Parabéns, o jogador {jogada} venceu!")
+            break
+
+        if jogada == "X":
+            jogada = "O"
+        elif jogada == "O":
+            jogada = "X"
+
+    else:
+        print("Tens de escolher outra posição para jogar")
+
+def clica_botão(x):
+    global jogada
+    if tabuleiro[x] == "":
+        tabuleiro[x] = jogada
+        botoes[x].config(text=jogada) 
+        if verifica_vencedor() == True:
+            message:showinfo("Fim de jogo", f"O jogador {jogada} venceu!")
+            reset()
+        elif "" not in tabuleiro:
+            message:showinfo("Fim de jogo", f"Empate!")
+            reset()
+        else:
+            jogada = "O" if jogada == "X" else "X"
+
+def reset():
+    global jogada
+
+    jogada= "X"
+    for x in range(9):
+        tabuleiro[x]=""
+        botoes[x].config(text="")
+
+
+root = tk.Tk()
+root.title("Jogo do Galo")
+root.wm_resizable(width=True, height=True)
+# tabuleiro =["","","","","","","","",""]
+tabuleiro = [" "]*9
+botoes=[]
+jogada = "X"
+
+
+for i in range(9):
+    btn = tk.Button(root, text="", font=("Arial",30), width=5, height=2, command=lambda x=i: clica_botão(x))
+    btn.grid(row=i//3,column=i%3)
+    botoes.append(btn)
+
+
+
+root.mainloop()
